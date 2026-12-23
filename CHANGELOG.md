@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.4 — 2026-12-23
+
+### Fixed
+
+- **`SKILL.md` gave a `--window-size` tip for a command it does not use.** The
+  line belonged to the headless-browser screenshot; `rsvg-convert` takes the
+  canvas from the `viewBox` and has no such flag. Removed.
+- A garbled sentence on arrows crossing a title: "two of the four two diagrams".
+
 ## 0.4.3 — 2026-10-16
 
 ### Fixed

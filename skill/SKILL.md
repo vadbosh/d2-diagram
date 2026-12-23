@@ -3,7 +3,7 @@ name: d2-diagram
 description: Draw architecture, dependency, class, network and flow diagrams as D2 source rendered to PNG. Use when asked to draw, diagram, visualize or map anything structural — infrastructure (Terraform layers, EKS/VPC topology, Kubernetes workloads, CI pipelines, request paths) as well as code (module and import graphs, class relations, call flows, data models, state machines) — when a diagram must live in git next to the code, or when Mermaid output looks too crude for the destination. Also use to redraw an existing Mermaid or Graphviz dot source at higher quality.
 license: MIT
 metadata:
-  version: "0.4.3"
+  version: "0.4.4"
   base: adapted from github.com/fmind/dotfiles/tree/main/skills/d2 (MIT)
 ---
 
@@ -73,7 +73,7 @@ the `.d2` — it is in what the layout engine did with it. `d2 validate` cannot 
 **Look at the top edge of every container.** This is where the one recurring defect lives: D2 centres
 a container's title on its top border, and `dagre` routes an incoming edge into the top of that same
 container. The two collide, and the arrow is drawn straight through the title. Two of the four
-two diagrams in the gallery this skill comes from shipped like that — in one, the arrow replaced
+diagrams in the gallery this skill comes from shipped like that — in one, the arrow replaced
 the em-dash in `Kubernetes — namespace gateway-system` and read as punctuation.
 
 Switching the layout engine does not help. Measured on 0.7.1 against a diagram built to collide:
@@ -380,8 +380,6 @@ Then `Read` the PNG to actually look at it. Two rasterizers that are **not** sub
 `convert`/ImageMagick drops all CSS fills and produces a grayscale image; a headless Chromium
 screenshot works but pulls a browser onto the box for one conversion — use it only where a
 Playwright cache already exists.
-
-`--window-size` sets the canvas; too small crops, too large leaves whitespace. Iterate once.
 
 ## Code, not only infrastructure
 
