@@ -113,6 +113,10 @@ install_into() {
 
 	if [ -d "$dst" ]; then
 		backup="$BACKUP_ROOT/$ide-$STAMP"
+		# Two installs in one second share a stamp; `cp -a` into an existing
+		# directory would nest the copy and lose the files put back below.
+		local n=1
+		while [ -e "$backup" ]; do backup="$BACKUP_ROOT/$ide-$STAMP-$((n += 1))"; done
 		say "[$ide] backing up the existing skill to $backup"
 		run mkdir -p "$BACKUP_ROOT"
 		run cp -a "$dst" "$backup"

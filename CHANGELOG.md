@@ -8,6 +8,10 @@
   line belonged to the headless-browser screenshot; `rsvg-convert` takes the
   canvas from the `viewBox` and has no such flag. Removed.
 - A garbled sentence on arrows crossing a title: "two of the four two diagrams".
+- **Two installs within one second lost `agents/openai.yaml`.** Both used the
+  same backup name, so the second backup landed inside the first and the file
+  was not found when it had to be put back. A test failed on a fast machine
+  for this reason. The backup name is now always new.
 
 ## 0.4.3 — 2026-10-16
 
